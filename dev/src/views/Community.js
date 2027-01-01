@@ -40,9 +40,9 @@ export default class CommunityContent {
 	set item(o) {
 		let el = this.el;
 		this._pattern = o;
-		$.query(".author", el).innerText = o.author ? "by "+o.author  : "";
+		$.query(".author", el).innerText = o.author ? "作者："+o.author : "";
 		$.query(".name.label", el).innerText = o.name;
-		$.query(".desc", el).innerText = o.description || "No description available.";
+		$.query(".desc", el).innerText = o.description || "暂无描述。";
 		this._updateRating();
 		this._updateFavorite();
 		this.example.example = [o.expression, o.text];

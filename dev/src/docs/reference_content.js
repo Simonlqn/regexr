@@ -23,508 +23,493 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 let reference_content = {}, o = reference_content;
 export default reference_content; 
 
-o.label = "RegEx Reference";
+o.label = "正则参考手册";
 o.id = "reference";
 o.search = true,
-o.desc = `Information on all of the tokens available to create regular expressions.
-	<p>Double-click an item in the list to insert it into your Expression.</p>
-	<p>Click the arrow beside an example to load it.</p>`;
+o.desc = "关于创建正则表达式可用的全部符号的说明。\n\t<p>双击列表中的条目可将其插入到表达式。</p>\n\t<p>点击示例旁的箭头可加载该示例。</p>";
 
 o.kids = [
 	{
-	label: "Character classes",
+	label: "字符类",
 	id: "charclasses",
-	desc: "Character classes match a character from a specific set. There are a number of predefined character classes and you can also define your own sets.",
+	desc: "字符类用于匹配某个特定集合中的字符。其中既有预定义的字符类，你也可以自定义集合。",
 	kids: [
 		
 		{
 		id:"set",
-		label: "character set",
-		desc:"Match any character in the set.",
+		label: "字符集",
+		desc:"匹配集合中的任意一个字符。",
 		example:["[aeiou]","glib jocks vex dwarves!"],
 		token:"[ABC]"
 		},
 		{
 		id:"setnot",
-		label: "negated set",
-		desc:"Match any character that is not in the set.",
+		label: "排除型字符集",
+		desc:"匹配不在集合中的任意字符。",
 		example:["[^aeiou]","glib jocks vex dwarves!"],
 		token:"[^ABC]"
 		},
 		{
 		id:"range",
-		tip:"Matches a character in the range {{getChar(prev)}} to {{getChar(next)}} (char code {{prev.code}} to {{next.code}}). {{getInsensitive()}}",
+		tip:"匹配范围从 {{getChar(prev)}} 到 {{getChar(next)}} 的字符（字符编码 {{prev.code}} 到 {{next.code}}）。{{getInsensitive()}}",
 		example:["[g-s]","abcdefghijklmnopqrstuvwxyz"],
-		desc: "Matches a character having a character code between the two specified characters inclusive.",
+		desc: "匹配字符编码介于指定两个字符之间（含两端）的字符。",
 		token:"[A-Z]"
 		},
 		{
 		id:"posixcharclass",
-		tip:"Matches any character in the '{{value}}' POSIX class.",
-		label:"POSIX class",
-		desc:"Matches any character in the specified POSIX class. Must be in a character set. For example, <code>[[:alnum:]$]</code> will match alphanumeric characters and <code>$</code>.",
-		ext:"<p>For a list of classes, see the <a href='http://www.pcre.org/original/doc/html/pcrepattern.html'>PCRE spec</a>.</p>",
+		tip:"匹配 '{{value}}' 这个 POSIX 类中的任意字符。",
+		label:"POSIX 类",
+		desc:"匹配指定 POSIX 类中的任意字符。必须写在字符集内。例如 <code>[[:alnum:]$]</code> 会匹配字母数字字符以及 <code>$</code>。",
+		ext:"<p>类别的完整列表请见 <a href='http://www.pcre.org/original/doc/html/pcrepattern.html'>PCRE 规范</a>。</p>",
 		token:"[:alnum:]"
 		},
 		{
 		id:"dot",
-		tip:"Matches any character {{getDotAll()}}.",
-		desc:"Matches any character except linebreaks.",
-		ext:" Equivalent to <code>[^\\n\\r]</code>.",
+		tip:"匹配任意字符，{{getDotAll()}}。",
+		desc:"匹配除换行符以外的任意字符。",
+		ext:" 等价于 <code>[^\\n\\r]</code>。",
 		example:[".", "glib jocks vex dwarves!"],
 		token:"."
 		},
 		{
 		id:"matchanyset",
-		label:"match any",
-		desc:"A character set that can be used to match any character, including line breaks, without the dotall flag (<code>s</code>)."+
-			"<p>An alternative is <code>[^]</code>, but it is not supported in all browsers.</p>",
+		label:"匹配任意字符",
+		desc:"一个可以匹配任意字符（包括换行）的字符集，无需开启 dotall 标志（<code>s</code>）。<p>另一种写法是 <code>[^]</code>，但并非所有浏览器都支持。</p>",
 		example:["[\\s\\S]", "glib jocks vex dwarves!"],
 		token:"[\\s\\S]"
 		},
 		{
 		id:"unicodegrapheme",
-		label:"unicode grapheme",
-		desc:"Matches any single unicode grapheme (ie. character).",
-		ext:" This includes line breaks (regardless of the dotall mode) and graphemes encoded as multiple code points.",
+		label:"Unicode 字形簇",
+		desc:"匹配任意单个 Unicode 字形簇（即一个字符）。",
+		ext:" 包括换行（无论是否开启 dotall 模式），以及由多个码点组成的字形簇。",
 		token:"\\X"
 		},
 		{
 		id:"word",
-		desc:"Matches any word character (alphanumeric & underscore).",
-		ext:" Only matches low-ascii characters (no accented or non-roman characters). Equivalent to <code>[A-Za-z0-9_]</code>",
+		desc:"匹配任意单词字符（字母、数字与下划线）。",
+		ext:" 仅匹配低 ASCII 字符（不含带重音符号或非罗马字符）。等价于 <code>[A-Za-z0-9_]</code>",
 		example:["\\w","bonjour, mon fr\u00E8re"],
 		token:"\\w"
 		},
 		{
 		id:"notword",
-		label: "not word",
-		desc:"Matches any character that is not a word character (alphanumeric & underscore).",
-		ext:" Equivalent to <code>[^A-Za-z0-9_]</code>",
+		label: "非单词字符",
+		desc:"匹配任意非单词字符（字母、数字与下划线以外）。",
+		ext:" 等价于 <code>[^A-Za-z0-9_]</code>",
 		example:["\\W","bonjour, mon fr\u00E8re"],
 		token:"\\W"
 		},
 		{
 		id:"digit",
-		desc:"Matches any digit character (0-9).",
-		ext:" Equivalent to <code>[0-9]</code>.",
+		desc:"匹配任意数字字符（0-9）。",
+		ext:" 等价于 <code>[0-9]</code>。",
 		example:["\\d","+1-(444)-555-1234"],
 		token:"\\d"
 		},
 		{
 		id:"notdigit",
-		label: "not digit",
-		desc:"Matches any character that is not a digit character (0-9).",
-		ext:" Equivalent to <code>[^0-9]</code>.",
+		label: "非数字",
+		desc:"匹配任意非数字字符（0-9 以外）。",
+		ext:" 等价于 <code>[^0-9]</code>。",
 		example:["\\D","+1-(444)-555-1234"],
 		token:"\\D"
 		},
 		{
 		id:"whitespace",
-		desc:"Matches any whitespace character (spaces, tabs, line breaks).",
+		desc:"匹配任意空白字符（空格、制表符、换行）。",
 		example:["\\s", "glib jocks vex dwarves!"],
 		token:"\\s"
 		},
 		{
 		id:"notwhitespace",
-		label: "not whitespace",
-		desc:"Matches any character that is not a whitespace character (spaces, tabs, line breaks).",
+		label: "非空白",
+		desc:"匹配任意非空白字符（空格、制表符、换行以外）。",
 		example:["\\S", "glib jocks vex dwarves!"],
 		token:"\\S"
 		},
 		{
 		id:"hwhitespace",
-		label:"horizontal whitespace",
-		desc:"Matches any horizontal whitespace character (spaces, tabs).",
+		label:"水平空白",
+		desc:"匹配任意水平空白字符（空格、制表符）。",
 		token:"\\h"
 		},
 		{
 		id:"nothwhitespace",
-		label: "not horizontal whitespace",
-		desc:"Matches any character that is not a horizontal whitespace character (spaces, tabs).",
+		label: "非水平空白",
+		desc:"匹配任意非水平空白字符（空格、制表符以外）。",
 		token:"\\H"
 		},
 		{
 		id:"vwhitespace",
-		label:"vertical whitespace",
-		desc:"Matches any vertical whitespace character (line breaks).",
+		label:"垂直空白",
+		desc:"匹配任意垂直空白字符（换行）。",
 		token:"\\v"
 		},
 		{
 		id:"notvwhitespace",
-		label: "not vertical whitespace",
-		desc:"Matches any character that is not a vertical whitespace character (line breaks).",
+		label: "非垂直空白",
+		desc:"匹配任意非垂直空白字符（换行以外）。",
 		token:"\\V"
 		},
 		{
 		id:"linebreak",
-		label:"line break",
-		desc:"Matches any line break character, including the CRLF pair, and CR / LF individually.",
+		label:"换行",
+		desc:"匹配任意换行符，包括 CRLF 组合，以及单独的 CR / LF。",
 		token:"\\R"
 		},
 		{
 		id:"notlinebreak",
-		label:"not line break",
-		desc:"Matches any character that is not a line break.",
-		ext:" Similar to dot (<code>.</code>) but is unaffected by the dotall flag (<code>s</code>).",
+		label:"非换行",
+		desc:"匹配任意非换行字符。",
+		ext:" 类似点号（<code>.</code>），但不受 dotall 标志（<code>s</code>）影响。",
 		token:"\\N"
 		},
 		{
 		id:"unicodecat",
-		tip:"Matches any character in the '{{getUniCat()}}' unicode category.",
-		label:"unicode category",
-		desc:"Matches a character in the specified unicode category. For example, <code>\\p{Ll}</code> will match any lowercase letter.",
-		ext:"<p>For a list of categories, see the <a href='http://www.pcre.org/original/doc/html/pcrepattern.html'>PCRE spec</a>.</p>"+
-			"<p>There are multiple syntaxes for this feature:</p><p><code>\\p{L}</code> <code>\\pL</code></p>",
+		tip:"匹配 '{{getUniCat()}}' 这个 Unicode 类别中的任意字符。",
+		label:"Unicode 类别",
+		desc:"匹配指定 Unicode 类别中的字符。例如 <code>\\p{Ll}</code> 会匹配任意小写字母。",
+		ext:"<p>类别的完整列表请见 <a href='http://www.pcre.org/original/doc/html/pcrepattern.html'>PCRE 规范</a>。</p><p>该功能有多种写法：</p><p><code>\\p{L}</code> <code>\\pL</code></p>",
 		token:"\\p{L}"
 		},
 		{
 		id:"notunicodecat",
-		tip:"Matches any character that is not in the '{{getUniCat()}}' unicode category.",
-		label:"not unicode category",
-		desc:"Matches any character that is not in the specified unicode category.",
-		ext:"<p>For a list of categories, see the <a href='http://www.pcre.org/original/doc/html/pcrepattern.html'>PCRE spec</a>.</p>"+
-			"<p>There are multiple syntaxes for this feature:</p><p><code>\\P{L}</code> <code>\\p{^L}</code> <code>\\PL</code></p>",
+		tip:"匹配不在 '{{getUniCat()}}' 这个 Unicode 类别中的任意字符。",
+		label:"非 Unicode 类别",
+		desc:"匹配不在指定 Unicode 类别中的任意字符。",
+		ext:"<p>类别的完整列表请见 <a href='http://www.pcre.org/original/doc/html/pcrepattern.html'>PCRE 规范</a>。</p><p>该功能有多种写法：</p><p><code>\\P{L}</code> <code>\\p{^L}</code> <code>\\PL</code></p>",
 		token:"\\P{L}"
 		},
 		{
 		id:"unicodescript",
-		tip:"Matches any character in the '{{value}}' unicode script.",
-		label:"unicode script",
-		desc:"Matches any character in the specified unicode script. For example, <code>\\p{Arabic}</code> will match characters in the Arabic script.",
-		ext:"<p>For a list of scripts, see the <a href='http://www.pcre.org/original/doc/html/pcrepattern.html'>PCRE spec</a>.</p>",
+		tip:"匹配 '{{value}}' 这个 Unicode 文字系统中的任意字符。",
+		label:"Unicode 文字系统",
+		desc:"匹配指定 Unicode 文字系统中的字符。例如 <code>\\p{Arabic}</code> 会匹配阿拉伯文字系统的字符。",
+		ext:"<p>文字系统的完整列表请见 <a href='http://www.pcre.org/original/doc/html/pcrepattern.html'>PCRE 规范</a>。</p>",
 		token:"\\p{Han}"
 		},
 		{
 		id:"notunicodescript",
-		tip:"Matches any character that is not in the '{{value}}' unicode script.",
-		label:"not unicode script",
-		desc:"Matches any character that is not in the specified unicode script.",
-		ext:"<p>For a list of scripts, see the <a href='http://www.pcre.org/original/doc/html/pcrepattern.html'>PCRE spec</a>.</p>"+
-			"<p>There are multiple syntaxes for this feature:</p><p><code>\\P{Han}</code> <code>\\p{^Han}</code>",
+		tip:"匹配不在 '{{value}}' 这个 Unicode 文字系统中的任意字符。",
+		label:"非 Unicode 文字系统",
+		desc:"匹配不在指定 Unicode 文字系统中的任意字符。",
+		ext:"<p>文字系统的完整列表请见 <a href='http://www.pcre.org/original/doc/html/pcrepattern.html'>PCRE 规范</a>。</p><p>该功能有多种写法：</p><p><code>\\P{Han}</code> <code>\\p{^Han}</code>",
 		token:"\\P{Han}"
 		}
 	]
 	},
 
 	{
-	label:"Anchors",
+	label:"锚点",
 	id:"anchors",
-	desc:"Anchors are unique in that they match a position within a string, not a character.",
+	desc:"锚点的独特之处在于它匹配的是字符串中的一个位置，而不是某个字符。",
 	kids:[
 		{
 		id:"bos",
-		label:"beginning of string",
-		desc:"Matches the beginning of the string.",
-		ext:" Unlike <code>^</code>, this is unaffected by the multiline flag (<code>m</code>). This matches a position, not a character.",
+		label:"字符串开头",
+		desc:"匹配字符串的开头。",
+		ext:" 与 <code>^</code> 不同，它不受多行标志（<code>m</code>）影响。它匹配的是位置，不是字符。",
 		token:"\\A"
 		},
 		{
 		id:"eos",
-		label:"end of string",
-		desc:"Matches the end of the string.",
-		ext:" Unlike <code>$</code>, this is unaffected by the multiline flag (<code>m</code>). This matches a position, not a character.",
+		label:"字符串结尾",
+		desc:"匹配字符串的结尾。",
+		ext:" 与 <code>$</code> 不同，它不受多行标志（<code>m</code>）影响。它匹配的是位置，不是字符。",
 		token:"\\Z"
 		},
 		{
 		id:"abseos",
-		label:"strict end of string",
-		desc:"Matches the end of the string. Unlike <code>$</code> or <code>\\Z</code>, it does not allow for a trailing newline.",
-		ext:" This is unaffected by the multiline flag (<code>m</code>). This matches a position, not a character.",
+		label:"严格的字符串结尾",
+		desc:"匹配字符串的结尾。与 <code>$</code> 或 <code>\\Z</code> 不同，它不允许结尾处有换行符。",
+		ext:" 它不受多行标志（<code>m</code>）影响。它匹配的是位置，不是字符。",
 		token:"\\z"
 		},
 		{
 		id:"bof",
-		label:"beginning",
-		desc:"Matches the beginning of the string, or the beginning of a line if the multiline flag (<code>m</code>) is enabled.",
-		ext:" This matches a position, not a character.",
+		label:"开头",
+		desc:"匹配字符串的开头；若启用了多行标志（<code>m</code>），则匹配行首。",
+		ext:" 它匹配的是位置，不是字符。",
 		example:["^\\w+","she sells seashells"],
 		token:"^"
 		},
 		{
 		id:"eof",
-		label:"end",
-		desc:"Matches the end of the string, or the end of a line if the multiline flag (<code>m</code>) is enabled.",
-		ext:" This matches a position, not a character.",
+		label:"结尾",
+		desc:"匹配字符串的结尾；若启用了多行标志（<code>m</code>），则匹配行尾。",
+		ext:" 它匹配的是位置，不是字符。",
 		example:["\\w+$","she sells seashells"],
 		token:"$"
 		},
 		{
 		id:"wordboundary",
-		label:"word boundary",
-		desc:"Matches a word boundary position between a word character and non-word character or position (start / end of string).",
-		ext:" See the word character class (<code>\w</code>) for more info.",
+		label:"单词边界",
+		desc:"匹配单词字符与非单词字符之间（或字符串起止处）的单词边界位置。",
+		ext:" 参见单词字符类（<code>\w</code>）了解更多信息。",
 		example:["s\\b","she sells seashells"],
 		token:"\\b"
 		},
 		{
 		id:"notwordboundary",
-		label: "not word boundary",
-		desc:"Matches any position that is not a word boundary.",
-		ext:" This matches a position, not a character.",
+		label: "非单词边界",
+		desc:"匹配任意不是单词边界的位置。",
+		ext:" 它匹配的是位置，不是字符。",
 		example:["s\\B","she sells seashells"],
 		token:"\\B"
 		},
 		{
 		id:"prevmatchend",
-		label: "previous match end",
-		desc:"Matches the end position of the previous match.",
-		ext:" This matches a position, not a character.",
+		label: "上一次匹配结束位置",
+		desc:"匹配上一次匹配结束的位置。",
+		ext:" 它匹配的是位置，不是字符。",
 		token:"\\G"
 		}
 	]
 	},
 	
 	{
-	label: "Escaped characters",
+	label: "转义字符",
 	id:"escchars",
-	desc: "Escape sequences can be used to insert reserved, special, and unicode characters. All escaped characters begin with the <code>\\</code> character.",
+	desc: "转义序列可用来插入保留字符、特殊字符和 Unicode 字符。所有转义字符都以 <code>\\</code> 开头。",
 	kids: [
 		{
 		id:"reservedchar",
-		label:"reserved characters",
-		desc:"The following character have special meaning, and should be preceded by a <code>\\</code> (backslash) to represent a literal character:"+
-			"<p><code>{{getEscChars()}}</code></p>"+
-			"<p>Within a character set, only <code>\\</code>, <code>-</code>, and <code>]</code> need to be escaped.</p>",
+		label:"保留字符",
+		desc:"以下字符具有特殊含义，若要表示字面字符，需要在前面加 <code>\\</code>（反斜杠）：<p><code>{{getEscChars()}}</code></p><p>在字符集内，只有 <code>\\</code>、<code>-</code> 和 <code>]</code> 需要转义。</p>",
 		example:["\\+","1 + 1 = 2"],
 		token:"\\+",
 		show:true
 		},
 		{
 		id:"escoctal",
-		label:"octal escape",
-		desc:"Octal escaped character in the form <code>\\000</code>.",
-		ext:" Value must be less than 255 (<code>\\377</code>).", // PCRE profile adds to ext.
+		label:"八进制转义",
+		desc:"<code>\\000</code> 形式的八进制转义字符。",
+		ext:" 数值必须小于 255（<code>\\377</code>）。", // PCRE profile adds to ext.
 		example:["\\251","RegExr is \u00A92014"],
 		token:"\\000"
 		},
 		{
 		id:"eschexadecimal",
-		label:"hexadecimal escape",
-		desc:"Hexadecimal escaped character in the form <code>\\xFF</code>.",
+		label:"十六进制转义",
+		desc:"<code>\\xFF</code> 形式的十六进制转义字符。",
 		example:["\\xA9","RegExr is \u00A92014"],
 		token:"\\xFF"
 		},
 		{
 		id:"escunicodeu",
-		label:"unicode escape",
-		desc:"Unicode escaped character in the form <code>\\uFFFF</code>",
+		label:"Unicode 转义",
+		desc:"<code>\\uFFFF</code> 形式的 Unicode 转义字符",
 		example:["\\u00A9","RegExr is \u00A92014"],
 		token:"\\uFFFF"
 		},
 		{
 		id:"escunicodeub",
-		label:"extended unicode escape",
-		desc:"Unicode escaped character in the form <code>\\u{FFFF}</code>.",
-		ext:" Supports a full range of unicode point escapes with any number of hex digits. <p>Requires the unicode flag (<code>u</code>).</p>",
+		label:"扩展 Unicode 转义",
+		desc:"<code>\\u{FFFF}</code> 形式的 Unicode 转义字符。",
+		ext:" 支持任意位数的十六进制码点转义。<p>需要 Unicode 标志（<code>u</code>）。</p>",
 		token:"\\u{FFFF}"
 		},
 		{
 		id:"escunicodexb",
-		label:"unicode escape",
-		desc:"Unicode escaped character in the form <code>\\x{FF}</code>.",
+		label:"Unicode 转义",
+		desc:"<code>\\x{FF}</code> 形式的 Unicode 转义字符。",
 		token:"\\x{FF}"
 		},
 		{
 		id:"esccontrolchar",
-		label:"control character escape",
-		desc:"Escaped control character in the form <code>\\cZ</code>.",
-		ext:" This can range from <code>\\cA</code> (SOH, char code 1) to <code>\\cZ</code> (SUB, char code 26). <h1>Example:</h1><code>\\cI</code> matches TAB (char code 9).",
+		label:"控制字符转义",
+		desc:"<code>\\cZ</code> 形式的转义控制字符。",
+		ext:" 范围从 <code>\\cA</code>（SOH，编码 1）到 <code>\\cZ</code>（SUB，编码 26）。<h1>示例：</h1><code>\\cI</code> 匹配 TAB（编码 9）。",
 		token:"\\cI"
 		},
 		{
 		id:"escsequence",
-		label:"escape sequence",
-		tip: "Matches the literal string '{{value}}'.",
-		desc:"All characters between the <code>\\Q</code> and the <code>\\E</code> are interpreted as a literal string. If <code>\\E</code> is omitted, it continues to the end of the expression.",
-		ext:" For example, the expression <code>/\\Q(?.)\\E/</code> will match the string <code>(?.)</code>.",
+		label:"转义序列（字面量）",
+		tip: "匹配字面字符串 '{{value}}'。",
+		desc:"<code>\\Q</code> 与 <code>\\E</code> 之间的所有字符都被当作字面字符串处理。如果省略 <code>\\E</code>，则一直到表达式结尾。",
+		ext:" 例如，表达式 <code>/\\Q(?.)\\E/</code> 会匹配字符串 <code>(?.)</code>。",
 		token:"\\Q...\\E"
 		}
 	]
 	},
 	
 	{
-	label: "Groups & References",
+	label: "分组与引用",
 	id:"groups",
-	desc: "Groups allow you to combine a sequence of tokens to operate on them together. Capture groups can be referenced by a backreference and accessed separately in the results.",
+	desc: "分组可以把一串符号组合在一起统一处理。捕获分组可以通过反向引用引用它，也可以在结果中单独访问。",
 	kids: [
 		{
 		id:"group",
-		label: "capturing group",
-		desc: "Groups multiple tokens together and creates a capture group for extracting a substring or using a backreference.",
+		label: "捕获分组",
+		desc: "把多个符号组合在一起，并创建一个捕获分组，用于提取子串或进行反向引用。",
 		example:["(ha)+","hahaha haa hah!"],
 		token:"(ABC)"
 		},
 		{
 		id:"namedgroup",
-		label: "named capturing group",
-		tip:"Creates a capturing group named '{{name}}'.",
-		desc:"Creates a capturing group that can be referenced via the specified name.",
-		ext:"<p>There are multiple syntaxes for this feature:</p><p><code>(?'name'ABC)</code> <code>(?P&lt;name>ABC)</code> <code>(?&lt;name>ABC)</code></p>",
+		label: "命名捕获分组",
+		tip:"创建一个名为 '{{name}}' 的捕获分组。",
+		desc:"创建一个可以通过指定名称引用的捕获分组。",
+		ext:"<p>该功能有多种写法：</p><p><code>(?'name'ABC)</code> <code>(?P&lt;name>ABC)</code> <code>(?&lt;name>ABC)</code></p>",
 		token:"(?<name>ABC)"
 		},
 		{
 		id:"namedref",
-		label:"named reference",
-		tip:"Matches the results of the capture group named '{{group.name}}'.",
-		desc:"Matches the results of a named capture group.",
-		ext:"<p>There are multiple syntaxes for this feature:</p><p><code>\\k'name'</code> <code>\\k&lt;name></code> <code>\\k{name}</code> <code>\\g{name}</code> <code>(?P=name)</code></p>",
+		label:"命名引用",
+		tip:"匹配名为 '{{group.name}}' 的捕获分组的结果。",
+		desc:"匹配某个命名捕获分组的结果。",
+		ext:"<p>该功能有多种写法：</p><p><code>\\k'name'</code> <code>\\k&lt;name></code> <code>\\k{name}</code> <code>\\g{name}</code> <code>(?P=name)</code></p>",
 		token:"\\k'name'"
 		},
 		{
 		id:"numref",
-		label:"numeric reference",
-		tip:"Matches the results of capture group #{{group.num}}.",
-		desc:"Matches the results of a capture group. For example <code>\\1</code> matches the results of the first capture group & <code>\\3</code> matches the third.",
+		label:"数字引用",
+		tip:"匹配第 #{{group.num}} 个捕获分组的结果。",
+		desc:"匹配某个捕获分组的结果。例如 <code>\\1</code> 匹配第一个捕获分组的结果，<code>\\3</code> 匹配第三个。",
 		// PCRE adds relative and alternate syntaxes in ext
 		example:["(\\w)a\\1","hah dad bad dab gag gab"],
 		token:"\\1"
 		},
 		{
 		id:"branchreset",
-		label: "branch reset group",
-		desc:"Define alternative groups that share the same group numbers.",
-		ext: "<p>For example, in <code>(?|(a)|(b))</code> both groups (a and b) would be counted as group #1.",
+		label: "分支重置分组",
+		desc:"定义共享相同分组编号的多个备选分组。",
+		ext: "<p>例如在 <code>(?|(a)|(b))</code> 中，两个分组（a 和 b）都会被计为第 1 个分组。",
 		token:"(?|(a)|(b))"
 		},
 		{
 		id:"noncapgroup",
-		label: "non-capturing group",
-		desc:"Groups multiple tokens together without creating a capture group.",
+		label: "非捕获分组",
+		desc:"把多个符号组合在一起，但不创建捕获分组。",
 		example:["(?:ha)+","hahaha haa hah!"],
 		token:"(?:ABC)"
 		},
 		{
 		id:"atomic",
-		label:"atomic group",
-		desc:"Non-capturing group that discards backtracking positions once matched.",
-		ext:"<p>For example, <code>/(?>ab|a)b/</code> will match <code>abb</code> but not <code>ab</code> because once the <code>ab</code> option has matched, the atomic group prevents backtracking to retry with the <code>a</code> option.</p>",
+		label:"原子分组",
+		desc:"不捕获的分组，一旦匹配成功就不再保留回溯位置。",
+		ext:"<p>例如 <code>/(?>ab|a)b/</code> 会匹配 <code>abb</code>，但不会匹配 <code>ab</code>，因为一旦 <code>ab</code> 分支匹配成功，原子分组就阻止回溯去尝试 <code>a</code> 分支。</p>",
 		token:"(?>ABC)"
 		},
 		{
 		id:"define",
-		desc:"Used to define named groups for use as subroutines without including them in the match.",
-		ext:"<p>For example, <code>/A(?(DEFINE)(?'foo'Z))B\\g'foo'/</code> will match <code>ABZ</code>, because the define group is ignored in the match except to define the <code>foo</code> subroutine that is referenced later with <code>\\g'foo'</code>.</p>",
+		desc:"用于定义命名分组，作为子程序使用，但不计入匹配结果。",
+		ext:"<p>例如 <code>/A(?(DEFINE)(?'foo'Z))B\\g'foo'/</code> 会匹配 <code>ABZ</code>，因为 DEFINE 分组不计入匹配，只用于定义 <code>foo</code> 子程序，供后面用 <code>\\g'foo'</code> 引用。</p>",
 		token:"(?(DEFINE)(?'foo'ABC))"
 		},
 		{
 		id:"numsubroutine",
-		label:"numeric subroutine",
-		tip:"Matches the expression in capture group #{{group.num}}.",
-		desc:"Matches the expression in a capture group. Compare this to a reference, that matches the result."+
-			" For example <code>/(a|b)\\g'1'/</code> can match <code>ab</code>, because the expression <code>a|b</code> is evaluated again.",
-		ext:"<p>There are multiple syntaxes for this feature: <code>\\g&lt;1></code> <code>\\g'1'</code> <code>(?1)</code>.</p>"+
-			"<p>Relative values preceded by <code>+</code> or <code>-</code> are also supported. For example <code>\\g<-1></code> would match the group preceding the reference.</p>",
+		label:"数字子程序",
+		tip:"匹配第 #{{group.num}} 个捕获分组中的表达式。",
+		desc:"匹配某个捕获分组中的表达式。与引用不同，引用匹配的是结果。例如 <code>/(a|b)\\g'1'/</code> 可以匹配 <code>ab</code>，因为表达式 <code>a|b</code> 会被重新执行。",
+		ext:"<p>该功能有多种写法：<code>\\g&lt;1></code> <code>\\g'1'</code> <code>(?1)</code>。</p><p>也支持带 <code>+</code> 或 <code>-</code> 的相对编号。例如 <code>\\g<-1></code> 会匹配引用位置之前的分组。</p>",
 		token:"\\g'1'"
 		},
 		{
 		id:"namedsubroutine",
-		label:"named subroutine",
-		tip:"Matches the expression in the capture group named '{{group.name}}'.",
-		desc:"Matches the expression in a capture group. Compare this to a reference, that matches the result.",
-		ext:"<p>There are multiple syntaxes for this feature: <code>\\g&lt;name></code> <code>\\g'name'</code> <code>(?&name)</code> <code>(?P>name)</code>.</p>",
+		label:"命名子程序",
+		tip:"匹配名为 '{{group.name}}' 的捕获分组中的表达式。",
+		desc:"匹配某个捕获分组中的表达式。与引用不同，引用匹配的是结果。",
+		ext:"<p>该功能有多种写法：<code>\\g&lt;name></code> <code>\\g'name'</code> <code>(?&name)</code> <code>(?P>name)</code>。</p>",
 		token:"\\g'name'"
 		}
 	]
 	},
 	
 	{
-	label: "Lookaround",
+	label: "环视",
 	id:"lookaround",
-	desc: "Lookaround lets you match a group before (lookbehind) or after (lookahead) your main pattern without including it in the result."+
-		"<p>Negative lookarounds specify a group that can NOT match before or after the pattern.</p>",
+	desc: "环视可以匹配主表达式之前（后顾）或之后（前瞻）的分组，但不把它计入结果。<p>负向环视指定在主表达式之前或之后不能匹配的分组。</p>",
 	kids: [
 		{
 		id:"poslookahead",
-		label: "positive lookahead",
-		desc:"Matches a group after the main expression without including it in the result.",
+		label: "正向前瞻",
+		desc:"匹配主表达式之后的一个分组，但不计入结果。",
 		example:["\\d(?=px)","1pt 2px 3em 4px"],
 		token:"(?=ABC)"
 		},
 		{
 		id:"neglookahead",
-		label: "negative lookahead",
-		desc:"Specifies a group that can not match after the main expression (if it matches, the result is discarded).",
+		label: "负向前瞻",
+		desc:"指定在主表达式之后不能匹配的分组（如果匹配上，则结果被丢弃）。",
 		example:["\\d(?!px)","1pt 2px 3em 4px"],
 		token:"(?!ABC)"
 		},
 		{
 		id:"poslookbehind",
-		label: "positive lookbehind",
-		desc:"Matches a group before the main expression without including it in the result.",
+		label: "正向后顾",
+		desc:"匹配主表达式之前的一个分组，但不计入结果。",
 		token:"(?<=ABC)"
 		},
 		{
 		id:"neglookbehind",
-		label: "negative lookbehind",
-		desc:"Specifies a group that can not match before the main expression (if it matches, the result is discarded).",
+		label: "负向后顾",
+		desc:"指定在主表达式之前不能匹配的分组（如果匹配上，则结果被丢弃）。",
 		token:"(?<!ABC)"
 		},
 		{
 		id:"keepout",
-		label:"keep out",
-		desc:"Keep text matched so far out of the returned match, essentially discarding the match up to this point.",
-		ext:"For example <code>/o\\Kbar/</code> will match <code>bar</code> within the string <code>foobar</code>",
+		label:"排除已匹配内容",
+		desc:"把目前已经匹配的文本排除在返回的匹配结果之外，相当于丢弃到这个位置为止的匹配。",
+		ext:"例如 <code>/o\\Kbar/</code> 会在字符串 <code>foobar</code> 中匹配 <code>bar</code>",
 		token:"\\K"
 		}
 	]
 	},
 	
 	{
-	label: "Quantifiers & Alternation",
+	label: "量词与分支",
 	id:"quants",
-	desc: "Quantifiers indicate that the preceding token must be matched a certain number of times. By default, quantifiers are greedy, and will match as many characters as possible."+
-		"<hr/>Alternation acts like a boolean OR, matching one sequence or another.",
+	desc: "量词表示前面的符号必须匹配指定的次数。默认量词是贪婪的，会尽可能多地匹配字符。<hr/>分支相当于布尔“或”，匹配其中一条序列或另一条。",
 	kids: [
 		{
 		id:"plus",
-		desc:"Matches 1 or more of the preceding token.",
+		desc:"匹配前面的符号 1 次或多次。",
 		example:["b\\w+","b be bee beer beers"],
 		token:"+"
 		},
 		{
 		id:"star",
-		desc:"Matches 0 or more of the preceding token.",
+		desc:"匹配前面的符号 0 次或多次。",
 		example:["b\\w*","b be bee beer beers"],
 		token:"*"
 		},
 		{
 		id:"quant",
-		label:"quantifier",
-		tip:"Match {{getQuant()}} of the preceding token.",
-		desc:"Matches the specified quantity of the previous token. "+
-			"<code>{1,3}</code> will match 1 to 3. "+
-			"<code>{3}</code> will match exactly 3. "+
-			"<code>{3,}</code> will match 3 or more. ",
+		label:"量词",
+		tip:"匹配前面的符号 {{getQuant()}}。",
+		desc:"匹配前一个符号的指定次数。<code>{1,3}</code> 匹配 1 到 3 次，<code>{3}</code> 恰好匹配 3 次，<code>{3,}</code> 匹配 3 次或更多。",
 		example:["b\\w{2,3}","b be bee beer beers"],
 		token:"{1,3}"
 		},
 		{
 		id:"opt",
-		label:"optional",
-		desc:"Matches 0 or 1 of the preceding token, effectively making it optional.",
+		label:"可选",
+		desc:"匹配前面的符号 0 次或 1 次，即让它变成可选的。",
 		example: ["colou?r", "color colour"],
 		token:"?"
 		},
 		{
 		id:"lazy",
-		tip:"Makes the preceding quantifier {{getLazy()}}, causing it to match as {{getLazyFew()}} characters as possible.",
-		desc:"Makes the preceding quantifier lazy, causing it to match as few characters as possible.",
-		ext:" By default, quantifiers are greedy, and will match as many characters as possible.",
+		tip:"让前面的量词变为{{getLazy()}}，匹配的字符{{getLazyFew()}}。",
+		desc:"让前面的量词变为惰性，尽可能少地匹配字符。",
+		ext:" 默认情况下量词是贪婪的，会尽可能多地匹配字符。",
 		example:["b\\w+?","b be bee beer beers"],
 		token:"?"
 		},
 		{
 		id:"possessive",
-		desc:"Makes the preceding quantifier possessive. It will match as many characters as possible, and will not release them to match subsequent tokens.",
-		ext:"<p>For example <code>/.*a/</code> would match <code>aaa</code>, but <code>/.*+a/</code> would not, because the repeating dot would match and not release the last character to match <code>a</code>.</p>",
+		desc:"让前面的量词变为占有量词。它会尽可能多地匹配字符，并且不会把它们让给后面的符号。",
+		ext:"<p>例如 <code>/.*a/</code> 会匹配 <code>aaa</code>，而 <code>/.*+a/</code> 不会，因为重复的点号会匹配并占有最后一个字符，不再让出来匹配 <code>a</code>。</p>",
 		token:"+"
 		},
 		{
 		id:"alt",
-		label:"alternation",
-		desc:"Acts like a boolean OR. Matches the expression before or after the <code>|</code>.",
-		ext:"<p>It can operate within a group, or on a whole expression. The patterns will be tested in order.</p>",
+		label:"分支",
+		desc:"相当于布尔“或”。匹配 <code>|</code> 之前或之后的表达式。",
+		ext:"<p>它可以用在分组内，也可以作用于整个表达式。各个分支会按顺序依次尝试。</p>",
 		example:["b(a|e|i)d","bad bud bod bed bid"],
 		token:"|"
 		}
@@ -532,163 +517,153 @@ o.kids = [
 	},
 	
 	{
-	label: "Special",
+	label: "特殊",
 	id:"other",
-	desc: "Tokens that don't quite fit anywhere else.",
+	desc: "不太好归入其他类别的符号。",
 	kids: [
 		{
 		id:"comment",
-		desc:"Allows you to insert a comment into your expression that is ignored when finding a match.",
+		desc:"在表达式中插入注释，匹配时会被忽略。",
 		token:"(?#foo)"
 		},
 		{
 		id:"conditional",
-		desc:"Conditionally matches one of two options based on whether a lookaround is matched.",
-		ext:"<p>For example, <code>/(?(?=a)ab|..)/</code> will match <code>ab</code> and <code>zx</code> but not <code>ax</code>, because if the first character matches the condition <code>a</code> then it evaluates the pattern <code>ab</code>.</p>"+
-			"<p>Any lookaround can be used as the condition. A lookahead will start the subsequent match at the start of the condition, a lookbehind will start it after.</p>",
+		desc:"根据环视是否匹配，有条件地匹配两个选项之一。",
+		ext:"<p>例如 <code>/(?(?=a)ab|..)/</code> 会匹配 <code>ab</code> 和 <code>zx</code>，但不会匹配 <code>ax</code>，因为如果第一个字符匹配条件 <code>a</code>，它就按 <code>ab</code> 这个模式来求值。</p><p>任何环视都可以作为条件。前瞻会从条件开始处继续匹配，后顾会从条件之后开始。</p>",
 		token:"(?(?=A)B|C)"
 		},
 		{
 		id:"conditionalgroup",
-		label:"group conditional",
-		desc:"Conditionally matches one of two options based on whether group '{{name}}' matched.",
-		ext:"<p>For example, <code>/(z)?(?(1)a|b)/</code> will match <code>za</code> because the first capture group matches <code>z</code> successfully, which causes the conditional to match the first option <code>a</code>.</p>"+
-			"<p>The same pattern will also match <code>b</code> on its own, because group 1 doesn't match, so it instead tries to match the second option <code>b</code>.</p>"+
-			"<p>You can reference a group by name, number, or relative position (ex. <code>-1</code>).</p>",
+		label:"分组条件",
+		desc:"根据分组 '{{name}}' 是否匹配，有条件地匹配两个选项之一。",
+		ext:"<p>例如 <code>/(z)?(?(1)a|b)/</code> 会匹配 <code>za</code>，因为第一个捕获分组成功匹配了 <code>z</code>，于是条件语句去匹配第一个选项 <code>a</code>。</p><p>同一表达式也会单独匹配 <code>b</code>，因为第 1 个分组没有匹配，于是它改为尝试第二个选项 <code>b</code>。</p><p>可以用名称、编号或相对位置（如 <code>-1</code>）来引用分组。</p>",
 		token:"(?(1)B|C)"
 		},
 		{
 		id:"recursion",
-		desc:"Attempts to match the full expression again at the current position.",
-		ext:"<p>For example, <code>/a(?R)?b/</code> will match any number of <code>a</code> followed by the same number of <code>z</code>: the full text of <code>az</code> or <code>aaaazzzz</code>, but not <code>azzz</code>.</p>"+
-			"<p>There are multiple syntaxes for this feature:</p><p><code>(?R)</code> <code>(?0)</code> <code>\\g<0></code> <code>\\g'0'</code></p>",
+		desc:"尝试在当前位置重新匹配整个表达式。",
+		ext:"<p>例如 <code>/a(?R)?b/</code> 会匹配任意数量的 <code>a</code> 后跟相同数量的 <code>z</code>：完整匹配 <code>az</code> 或 <code>aaaazzzz</code>，但不会匹配 <code>azzz</code>。</p><p>该功能有多种写法：</p><p><code>(?R)</code> <code>(?0)</code> <code>\\g<0></code> <code>\\g'0'</code></p>",
 		token:"(?R)"
 		},
 		{
 		id:"mode",
-		label:"mode modifier",
+		label:"模式修饰符",
 		tip:"{{~getDesc()}}{{~getModes()}}",
-		desc:"Enables or disables modes for the remainder of the expression.",
-		ext:"Matching modes generally map to expression flags. For example <code>(?i)</code> would enable case insensitivity for the remainder of the expression."+
-			"<p>Multiple modifiers can be specified, and any modifiers that follow <code>-</code> are disabled. For example <code>(?im-s)</code> would enable case insensitivity &amp; multiline modes, and disable dotall.</p>"+
-			"<p>Supported modifiers are: <code>i</code> - case insensitive, <code>s</code> - dotall, <code>m</code> - multiline, <code>x</code> - free spacing, <code>J</code> - allow duplicate names, <code>U</code> - ungreedy.</p>",
+		desc:"为表达式的剩余部分启用或禁用模式。",
+		ext:"匹配模式通常对应表达式标志。例如 <code>(?i)</code> 会让表达式剩余部分不区分大小写。<p>可以同时指定多个修饰符，<code>-</code> 后面的修饰符会被禁用。例如 <code>(?im-s)</code> 会启用不区分大小写与多行模式，并禁用 dotall。</p><p>支持的修饰符：<code>i</code> - 不区分大小写，<code>s</code> - dotall，<code>m</code> - 多行，<code>x</code> - 自由间隔，<code>J</code> - 允许重名，<code>U</code> - 非贪婪。</p>",
 		token:"(?i)"
 		}
 	]
 	},
 
 	{
-	label: "Substitution",
-	desc: "These tokens are used in a substitution string to insert different parts of the match.",
+	label: "替换",
+	desc: "这些符号用于替换字符串中，插入匹配内容的不同部分。",
 	target: "subst",
 	id:"subst",
 	kids: [
 		{
 		id:"subst_$&match",
-		label: "match",
-		desc:"Inserts the matched text.",
+		label: "匹配内容",
+		desc:"插入匹配到的文本。",
 		token:"$&"
 		},
 		{
 		id:"subst_0match",
-		label: "match",
-		desc:"Inserts the matched text.",
-		ext:"<p>There are multiple syntaxes for this feature:</p><p><code>$0</code> <code>\\0</code> <code>\\{0}</code></p>",
+		label: "匹配内容",
+		desc:"插入匹配到的文本。",
+		ext:"<p>该功能有多种写法：</p><p><code>$0</code> <code>\\0</code> <code>\\{0}</code></p>",
 		token:"$0"
 		},
 		{
 		id:"subst_group",
-		label: "capture group",
-		tip:"Inserts the results of capture group #{{group.num}}.",
-		desc:"Inserts the results of the specified capture group. For example, <code>$3</code> would insert the third capture group.",
+		label: "捕获分组",
+		tip:"插入第 #{{group.num}} 个捕获分组的结果。",
+		desc:"插入指定捕获分组的结果。例如 <code>$3</code> 会插入第三个捕获分组。",
 		// NOTE: javascript profile overrides this:
-		ext:"<p>There are multiple syntaxes for this feature:</p><p><code>$1</code> <code>\\1</code> <code>\\{1}</code></p>",
+		ext:"<p>该功能有多种写法：</p><p><code>$1</code> <code>\\1</code> <code>\\{1}</code></p>",
 		token:"$1"
 		},
 		{
 		id:"subst_$before",
-		label: "before match",
-		desc:"Inserts the portion of the source string that precedes the match.",
+		label: "匹配之前的内容",
+		desc:"插入源字符串中匹配之前的片段。",
 		token:"$`"
 		},
 		{
 		id:"subst_$after",
-		label: "after match",
-		desc:"Inserts the portion of the source string that follows the match.",
+		label: "匹配之后的内容",
+		desc:"插入源字符串中匹配之后的片段。",
 		token:"$'"
 		},
 		{
 		id:"subst_$esc",
-		label: "escaped $",
-		desc:"Inserts a dollar sign character ($).",
+		label: "转义的 $",
+		desc:"插入美元符号（$）。",
 		token:"$$"
 		},
 		{
 		id: "subst_esc",
-		label: "escaped characters",
+		label: "转义字符",
 		token: "\\n",
-		desc: "For convenience, these escaped characters are supported in the Replace string in RegExr: <code>\\n</code>, <code>\\r</code>, <code>\\t</code>, <code>\\\\</code>, and unicode escapes <code>\\uFFFF</code>. This may vary in your deploy environment."
+		desc: "为方便起见，RegExr 的替换字符串支持这些转义字符：<code>\\n</code>、<code>\\r</code>、<code>\\t</code>、<code>\\\\</code>，以及 Unicode 转义 <code>\\uFFFF</code>。具体支持情况可能因你的部署环境而异。"
 		}
 	]
 	},
 	
 	{
 	id:"flags",
-	label:"Flags",
-	tooltip:"Expression flags change how the expression is interpreted. Click to edit.",
-	desc:"Expression flags change how the expression is interpreted. Flags follow the closing forward slash of the expression (ex. <code>/.+/igm</code> ).",
+	label:"标志",
+	tooltip:"表达式标志会改变表达式的解释方式。点击可编辑。",
+	desc:"表达式标志会改变表达式的解释方式。标志写在表达式结尾的斜杠之后（例如 <code>/.+/igm</code>）。",
 	target:"flags",
 	kids: [
 		{
 		id:"caseinsensitive",
-		label: "ignore case",
-		desc:"Makes the whole expression case-insensitive.",
-		ext:" For example, <code>/aBc/i</code> would match <code>AbC</code>.",
+		label: "忽略大小写",
+		desc:"让整个表达式不区分大小写。",
+		ext:" 例如 <code>/aBc/i</code> 会匹配 <code>AbC</code>。",
 		token:"i"
 		},
 		{
 		id:"global",
-		label: "global search",
-		tip: "Retain the index of the last match, allowing iterative searches.",
-		desc:"Retain the index of the last match, allowing subsequent searches to start from the end of the previous match."+
-			"<p>Without the global flag, subsequent searches will return the same match.</p><hr/>"+
-			"RegExr only searches for a single match when the global flag is disabled to avoid infinite match errors.",
+		label: "全局搜索",
+		tip: "保留上一次匹配的索引，以支持迭代搜索。",
+		desc:"保留上一次匹配的索引，让后续搜索从上一处匹配的末尾开始。<p>没有全局标志时，后续搜索会返回同一个匹配。</p><hr/>为避免无限匹配错误，RegExr 在禁用全局标志时只搜索单个匹配。",
 		token:"g"
 		},
 		{
 		id:"multiline",
-		tip:"Beginning/end anchors (<b>^</b>/<b>$</b>) will match the start/end of a line.",
-		desc:"When the multiline flag is enabled, beginning and end anchors (<code>^</code> and <code>$</code>) will match the start and end of a line, instead of the start and end of the whole string."+
-			"<p>Note that patterns such as <code>/^[\\s\\S]+$/m</code> may return matches that span multiple lines because the anchors will match the start/end of <b>any</b> line.</p>",
+		tip:"起止锚点（<b>^</b>/<b>$</b>）会匹配一行的开头/结尾。",
+		desc:"启用多行标志后，起止锚点（<code>^</code> 和 <code>$</code>）会匹配每一行的开头和结尾，而不是整个字符串的开头和结尾。<p>注意像 <code>/^[\\s\\S]+$/m</code> 这样的表达式可能返回跨多行的匹配，因为锚点会匹配<b>任意</b>行的开头/结尾。</p>",
 		token:"m"
 		},
 		{
 		id:"unicode",
-		tip:"Enables <code>\\x{FFFFF}</code> unicode escapes.",
-		desc:"When the unicode flag is enabled, you can use extended unicode escapes in the form <code>\\x{FFFFF}</code>."+
-			"<p>It also makes other escapes stricter, causing unrecognized escapes (ex. <code>\\j</code>) to throw an error.</p>",
+		tip:"启用 <code>\\x{FFFFF}</code> 形式的 Unicode 转义。",
+		desc:"启用 Unicode 标志后，可以使用 <code>\\x{FFFFF}</code> 形式的扩展 Unicode 转义。<p>它还会让其他转义更严格，使无法识别的转义（如 <code>\\j</code>）报错。</p>",
 		token:"u"
 		},
 		{
 		id:"sticky",
-		desc:"The expression will only match from its lastIndex position and ignores the global (<code>g</code>) flag if set.",
-		ext:" Because each search in RegExr is discrete, this flag has no further impact on the displayed results.",
+		desc:"表达式只会从它的 lastIndex 位置开始匹配；如果设置了全局（<code>g</code>）标志会被忽略。",
+		ext:" 由于 RegExr 中每次搜索都是独立的，该标志对显示结果没有进一步影响。",
 		token:"y"
 		},
 		{
 		id:"dotall",
-		desc:"Dot (<code>.</code>) will match any character, including newline.",
+		desc:"点号（<code>.</code>）会匹配任意字符，包括换行。",
 		token:"s"
 		},
 		{
 		id:"extended",
-		desc:"Literal whitespace characters are ignored, except in character sets.",
+		desc:"字面空白字符会被忽略，字符集内除外。",
 		token:"x"
 		},
 		{
 		id:"ungreedy",
-		tip:"Makes quantifiers ungreedy (lazy) by default.",
-		desc:"Makes quantifiers ungreedy (lazy) by default. Quantifiers followed by <code>?</code> will become greedy.",
+		tip:"默认让量词变为非贪婪（惰性）。",
+		desc:"默认让量词变为非贪婪（惰性）。后面跟 <code>?</code> 的量词会变回贪婪。",
 		token:"U"
 		}
 	]
@@ -700,8 +675,8 @@ o.misc = {
 	kids:[
 		{
 		id:"ignorews",
-		label:"ignored whitespace",
-		tip:"Whitespace character ignored due to the e<b>x</b>tended flag or mode."
+		label:"被忽略的空白",
+		tip:"由于扩展（e<b>x</b>tended）标志或模式而被忽略的空白字符。"
 		},
 		{
 		id:"extnumref", // alternative syntaxes.
@@ -709,85 +684,85 @@ o.misc = {
 		},
 		{
 		id:"char",
-		label:"character",
-		tip:"Matches a {{getChar()}} character (char code {{code}}). {{getInsensitive()}}"
+		label:"字符",
+		tip:"匹配一个 {{getChar()}} 字符（字符编码 {{code}}）。{{getInsensitive()}}"
 		},
 		{
 		id:"escchar",
-		label:"escaped character",
-		tip:"Matches a {{getChar()}} character (char code {{code}})."
+		label:"转义字符",
+		tip:"匹配一个 {{getChar()}} 字符（字符编码 {{code}}）。"
 		},
 		{
 		id:"open",
-		tip:"Indicates the start of a regular expression."
+		tip:"表示正则表达式的开始。"
 		},
 		{
 		id:"close",
-		tip:"Indicates the end of a regular expression and the start of expression flags."
+		tip:"表示正则表达式的结束，以及表达式标志的开始。"
 		},
 		{
 		id:"condition",
-		tip:"The lookaround to match in resolving the enclosing conditional statement. See 'conditional' in the Reference for info."
+		tip:"用于解析外层条件语句时要匹配的环视。详见参考手册中的“conditional”。"
 		},
 		{
 		id:"conditionalelse",
-		label:"conditional else",
-		tip:"Delimits the 'else' portion of the conditional."
+		label:"条件否则",
+		tip:"分隔条件语句中的“否则”部分。"
 		},
 		{
 		id:"ERROR",
-		tip:"Errors in the expression are underlined in red. Roll over errors for more info."
+		tip:"表达式中的错误会用红色下划线标出。悬停在错误上可查看更多信息。"
 		},
 		{
 		id:"PREG_INTERNAL_ERROR",
-		tip:"Internal PCRE error"
+		tip:"PCRE 内部错误"
 		},
 		{
 		id:"PREG_BACKTRACK_LIMIT_ERROR",
-		tip:"Backtrack limit was exhausted."
+		tip:"回溯次数已达上限。"
 		},
 		{
 		id:"PREG_RECURSION_LIMIT_ERROR",
-		tip:"Recursion limit was exhausted"
+		tip:"递归次数已达上限"
 		},
 		{
 		id:"PREG_BAD_UTF8_ERROR",
-		tip:"Malformed UTF-8 data"
+		tip:"UTF-8 数据格式错误"
 		},
 		{
 		id:"PREG_BAD_UTF8_OFFSET_ERROR",
-		tip:"Malformed UTF-8 data"
+		tip:"UTF-8 数据格式错误"
 		}
 	]
 };
 
 o.errors = {
-	groupopen:"Unmatched opening parenthesis.",
-	groupclose:"Unmatched closing parenthesis.",
-	setopen:"Unmatched opening square bracket.",
-	rangerev:"Range values reversed. Start char code is greater than end char code.",
-	quanttarg:"Invalid target for quantifier.",
-	quantrev:"Quantifier minimum is greater than maximum.",
-	esccharopen:"Dangling backslash.",
-	esccharbad:"Unrecognized or malformed escape character.",
-	unicodebad:"Unrecognized unicode category or script.",
-	posixcharclassbad:"Unrecognized POSIX character class.",
-	posixcharclassnoset:"POSIX character class must be in a character set.",
-	notsupported:"The \"{{~getLabel()}}\" feature is not supported in this flavor of RegEx.",
-	fwdslash:"Unescaped forward slash. This may cause issues if copying/pasting this expression into code.",
-	esccharbad:"Invalid escape sequence.",
-	servercomm:"An error occurred while communicating with the server.",
-	extraelse:"Extra else in conditional group.",
-	unmatchedref:"Reference to non-existent group \"{{name}}\".",
-	modebad:"Unrecognized mode flag \"<code>{{errmode}}</code>\".",
-	badname:"Group name can not start with a digit.",
-	dupname:"Duplicate group name.",
-	branchreseterr:"<b>Branch Reset.</b> Results will be ok, but RegExr's parser does not number branch reset groups correctly. Coming soon!",
-	timeout:"The expression took longer than 250ms to execute.", // TODO: can we couple this to the help content somehow?
+	groupopen:"未闭合的左括号。",
+	groupclose:"未匹配的右括号。",
+	setopen:"未闭合的左方括号。",
+	rangerev:"范围顺序颠倒：起始字符编码大于结束字符编码。",
+	quanttarg:"量词的目标无效。",
+	quantrev:"量词的最小值大于最大值。",
+	esccharopen:"反斜杠悬空。",
+	esccharbad:"无法识别或格式错误的转义字符。",
+	unicodebad:"无法识别的 Unicode 类别或文字系统。",
+	posixcharclassbad:"无法识别的 POSIX 字符类。",
+	posixcharclassnoset:"POSIX 字符类必须写在字符集内。",
+	notsupported:"当前正则引擎不支持“{{~getLabel()}}”功能。",
+	fwdslash:"未转义的斜杠。把该表达式复制粘贴到代码中时可能会出问题。",
+	esccharbad:"无效的转义序列。",
+	servercomm:"与服务器通信时出错。",
+	extraelse:"条件分组中多出了 else 分支。",
+	unmatchedref:"引用了不存在的分组“{{name}}”。",
+	modebad:"无法识别的模式标志“<code>{{errmode}}</code>”。",
+	badname:"分组名称不能以数字开头。",
+	dupname:"分组名称重复。",
+	branchreseterr:"<b>分支重置。</b>结果没问题，但 RegExr 的解析器还不能正确给分支重置分组编号，敬请期待！",
+	timeout:"表达式执行时间超过 250ms。", // TODO: can we couple this to the help content somehow?
 
 	// warnings:
-	jsfuture:"The \"{{~getLabel()}}\" feature may not be supported in all browsers.",
-	infinite:"The expression can return empty matches, and may match infinitely in some use cases.", // TODO: can we couple this to the help content somehow?
+	jsfuture:"“{{~getLabel()}}”功能可能并非所有浏览器都支持。",
+	infinite:"该表达式可能返回空匹配，在某些情况下可能无限匹配。", // TODO: can we couple this to the help content somehow?
 };
 
 /*

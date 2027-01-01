@@ -169,7 +169,7 @@ export default class Expression extends EventDispatcher {
 	
 	_initTooltips(el) {
 		const template = $.template`<svg class="inline check icon"><use xlink:href="#check"></use></svg> ${"label"}`;
-		let flavorData = app.flavor.profiles.map((o)=>({id:o.id, label:o.label+" ("+(o.browser?"Browser":"Server")+")"}));
+		let flavorData = app.flavor.profiles.map((o)=>({id:o.id, label:o.label+"（"+(o.browser?"浏览器":"服务器")+"）"}));
 		
 		this.flavorBtn = $.query("section.expression .button.flavor", el);
 		this.flavorEl = $.query("#library #tooltip-flavor");
@@ -245,9 +245,9 @@ export default class Expression extends EventDispatcher {
 		if (evt.type === "mouseleave") { return tt.hide("error"); }
 		if (errs.length === 0) { return; }
 		let err = errs.length === 1 && errs[0].error;
-		let str = err ? app.reference.getError(err, errs[0]) : "Problems in the Expression are underlined in <span class='exp-error'>red</span>. Roll over them for details.";
-		let label = err && err.warning ? "WARNING" : "PARSE ERROR";
-		tt.showOn("error", "<span class='error'>"+label+":</span> "+str, this.errorEl);
+		let str = err ? app.reference.getError(err, errs[0]) : "表达式中的问题会用<span class='exp-error'>红色</span>下划线标出，悬停可查看详情。";
+		let label = err && err.warning ? "警告" : "解析错误";
+		tt.showOn("error", "<span class='error'>"+label+"：</span> "+str, this.errorEl);
 	}
 	
 }
@@ -256,12 +256,12 @@ Expression.DEFAULT_EXPRESSION = "/([A-Z])\\w+/g";
 
 Expression.FLAGS = "gimsuxyU"; // for flag order
 Expression.FLAG_LABELS = {
-	"g": "<em>g</em>lobal",
-	"i": "case <em>i</em>nsensitive",
-	"m": "<em>m</em>ultiline",
-	"s": "<em>s</em>ingle line (dotall)",
-	"u": "<em>u</em>nicode",
-	"x": "e<em>x</em>tended",
-	"y": "stick<em>y</em>",
-	"U": "<em>U</em>ngreedy"
+	"g": "<em>g</em> 全局搜索",
+	"i": "忽略大小写（<em>i</em>）",
+	"m": "多行模式（<em>m</em>）",
+	"s": "单行模式 dotall（<em>s</em>）",
+	"u": "Unicode 模式（<em>u</em>）",
+	"x": "扩展模式（<em>x</em>）",
+	"y": "粘性匹配（<em>y</em>）",
+	"U": "非贪婪模式（<em>U</em>）"
 };

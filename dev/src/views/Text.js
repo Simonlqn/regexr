@@ -105,7 +105,7 @@ export default class Text extends EventDispatcher {
 		return {
 			id: UID.id,
 			name: "",
-			text: "Enter your test text here.",
+			text: "在这里输入测试文本。",
 			type: "any"
 		}
 	}
@@ -117,7 +117,7 @@ export default class Text extends EventDispatcher {
 		this.resultEl.addEventListener("mouseleave", (evt)=>this._mouseResult(evt));
 
 		this.modeListEl = $.query("> header .modelist", el);
-		let data = ["Text", "Tests"].map((val) => ({label:val, id:val.toLowerCase()}));
+		let data = [{label:"文本", id:"text"}, {label:"测试", id:"tests"}];
 		this.modeList = new List(this.modeListEl, {data});
 		this.modeList.on("change", ()=> this._handleModeChange());
 		this.modeList.selected = "text";
@@ -192,9 +192,9 @@ export default class Text extends EventDispatcher {
 		let result = this._result, matches=result&&result.matches, l=matches&&matches.length, text;
 		
 		if (l && result && !result.error) {
-			text = l + " match" + (l>1?"es":"") + (this._emptyCount?"*":"");
+			text = l + " 个匹配" + (this._emptyCount?"*":"");
 		} else if (!result || !result.error) {
-			text = "No match";
+			text = "无匹配";
 		}
 		this._showResult(text);
 	}
@@ -204,7 +204,7 @@ export default class Text extends EventDispatcher {
 		$.removeClass(el, "error warning matches pass fail");
 
 		if (result && result.error) {
-			if (!text) { text = result.error.warning ? "WARNING" : "ERROR"; }
+			if (!text) { text = result.error.warning ? "警告" : "错误"; }
 			$.addClass(el, "error");
 			if (result.error.warning) { $.addClass(el, "warning"); }
 		}
@@ -237,27 +237,27 @@ export default class Text extends EventDispatcher {
 		let tt = app.tooltip.hover, res=this._result, err = res&&res.error, str="";
 		if (evt.type === "mouseleave") { return tt.hide("result"); }
 		if (err && !err.warning) {
-			str = "<span class='error'>EXEC ERROR:</span> " + this._errorText(err);
+			str = "<span class='error'>执行错误：</span> " + this._errorText(err);
 		} else {
 			if (err && err.warning) {
-				str = "<span class='error warning'>WARNING:</span> "+ this._errorText(err) + "<hr>";
+				str = "<span class='error warning'>警告：</span> "+ this._errorText(err) + "<hr>";
 			}
 			let l = this._tests.length;
 			if (this.mode === "tests") {
 				if (this._tests.length === 0) {
-					str += "Use the 'Add Test' button to create a new test.";
+					str += "点击“添加测试”按钮创建新的测试。";
 				} else if (this._testFails) {
-					str += this._testFails+" out of "+l+" tests failed.";
+					str += l+" 个测试中有 "+this._testFails+" 个失败。";
 				} else {
-					str += "All "+l+" tests passed.";
+					str += l+" 个测试全部通过。";
 				}
 			} else {
-				str += (l||"No")+" match"+(l>1?"es":"")+" found in "+this.value.length+" characters";
-				str += this._emptyCount  ? ", including "+this._emptyCount+" empty matches (* not displayed)." : ".";
+				str += (l ? l+" 个匹配" : "没有匹配")+"，共 "+this.value.length+" 个字符";
+				str += this._emptyCount  ? "，其中包含 "+this._emptyCount+" 个空匹配（* 未显示）。" : "。";
 				let cm = this.editor, sel = cm.listSelections()[0], pos = sel.head;
 				let i0 = cm.indexFromPos(pos), i1=cm.indexFromPos(sel.anchor), range=Math.abs(i0-i1);
-				str += "<hr>Insertion point: line "+pos.line+", col "+pos.ch+", index "+i0;
-				str += (range>0 ? " ("+range+" character"+(range===1?"":"s")+" selected)" : "");
+				str += "<hr>插入点：第 "+pos.line+" 行，第 "+pos.ch+" 列，索引 "+i0;
+				str += (range>0 ? "（已选中 "+range+" 个字符）" : "");
 			}
 			
 		}
@@ -285,10 +285,10 @@ export default class Text extends EventDispatcher {
 // Test mode:
 	_initTestUI(el) {
 		const types = [
-			{id:"all", label:"Match Full"},
-			{id:"any", label:"Match Any"},
+			{id:"all", label:"完全匹配"},
+			{id:"any", label:"任意匹配"},
 			// {id:"start", label:"Match Start"},
-			{id:"none", label:"Match None"},
+			{id:"none", label:"不匹配"},
 		];
 		this.typeLabels = types.reduce((o, t) => { o[t.id] = t.label; return o; }, {});
 
@@ -315,7 +315,7 @@ export default class Text extends EventDispatcher {
 		if (result.error) { return this._showResult(); }
 
 		let data = this._tests, l=data.length;
-		if (!data || !l) { return this._showResult("No tests."); }
+		if (!data || !l) { return this._showResult("没有测试。"); }
 		
 		let matches = result.matches.reduce((o, t) => { o[t.id] = t; return o; }, {}), fails=0;
 		for (let i=0; i<l; i++) {
@@ -336,9 +336,9 @@ export default class Text extends EventDispatcher {
 		this._testFails = fails;
 		this._testMatches = matches;
 		if (fails) {
-			this._showResult(fails+" FAILED", "fail");
+			this._showResult(fails+" 个失败", "fail");
 		} else {
-			this._showResult("PASSED", "pass");
+			this._showResult("全部通过", "pass");
 		}
 		
 		this._updateSelTest();
@@ -374,7 +374,7 @@ export default class Text extends EventDispatcher {
 	_updateTestHeader(o, el, edit) {
 		let nameFld = $.query("header .name", el);
 		nameFld.value = o.name||"";
-		nameFld.placeholder = o.text && !edit ? o.text.substr(0, 100) : "Untitled Test";
+		nameFld.placeholder = o.text && !edit ? o.text.substr(0, 100) : "未命名测试";
 
 		let typeLbl = $.query("header .button.type .label", el);
 		typeLbl.innerText = this.typeLabels[o.type];

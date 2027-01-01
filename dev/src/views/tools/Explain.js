@@ -48,10 +48,10 @@ export default class Explain {
 		let el = $.empty(this.el), token = app.expression.token, expr = app.expression.value;
 		this._divs = [];
 		if (!token || token.next.type === "close") {
-			el.innerHTML = "<span class='desc'>Enter an Expression above and it will be explained here.</span>";
+			el.innerHTML = "<span class='desc'>在上方输入表达式，这里会给出解释。</span>";
 			return;
 		}
-		el.innerHTML = "<span class='desc'>Roll-over elements below to highlight in the Expression above. Click to open in Reference.</span>";
+		el.innerHTML = "<span class='desc'>将鼠标悬停在下方元素上可在上方表达式中高亮，点击可在参考手册中打开。</span>";
 		while ((token = token.next) && (token.type !== "close")) {
 			
 			if (token.proxy || (token.open && token.open.proxy)) { continue; }
@@ -78,10 +78,10 @@ export default class Explain {
 					$.addClass(div, className);
 				}
 				if (token.depth > 3) {
-					div.innerHTML = "So... you wanted to see what would happen if you just kept nesting groups, eh? Well, this is it."+
-						" I was going to reward your curiosity with a RegEx joke, but a quick search on google reveals that not even"+
-						" the collective wisdom of the internet can make regular expressions funny. Well, except the whole 'now you've got two problems'"+
-						" shtick, but you've probably heard that one already. Wasn't really worth the effort, was it?";
+					div.innerHTML = "所以……你就是想看看一直嵌套分组会怎样？好吧，就是这样。"+
+						" 本来想用个正则笑话奖励你的好奇心，但随手一搜才发现，就算集全网智慧"+
+						" 也讲不出好笑的正则笑话。嗯，除了那个“现在你有两个问题了”的梗，"+
+						" 不过你大概早就听过了。是不是不太值？";
 					token = token.close.prv;
 					this._divs.push(div);
 					el = div;

@@ -20,24 +20,24 @@ let home = {};
 export default home;
 
 home.id = "home";
-home.label = "Menu";
-home.desc = "[from HTML]";
+home.label = "菜单";
+home.desc = "[来自 HTML]";
 home.kids = [
 
 
 	{
-	label: "Pattern Settings",
+	label: "表达式设置",
 	id: "share",
 	el: "#share_main",
 	list: false,
 	kids: [
 		{
-		label: "Save to my Favorites",
+		label: "保存到我的收藏",
 		id: "share_favorites",
 		el:"#share_favorites"
 		},
 		{
-		label: "Share with the Community",
+		label: "分享到社区",
 		id: "share_community",
 		el:"#share_community"
 		}
@@ -45,16 +45,15 @@ home.kids = [
 	},
 
 	{
-	label: "My Patterns",
+	label: "我的表达式",
 	id:"favorites",
-	desc: "The list above will display any patterns that you create or favorite."+
-		"<p>To edit a pattern you created, click its URL or double-click it in the list to load it, then open Save / Share to edit and save.</p>",
+	desc: "上方列表会显示你创建或收藏的所有表达式。<p>要编辑你创建的表达式，点击它的链接或在列表中双击加载它，然后打开“保存 / 分享”进行编辑和保存。</p>",
 	search: true,
 	kids: []
 	},
 
 	{
-	label: "Cheatsheet",
+	label: "速查表",
 	id:"cheatsheet",
 	el: "#cheatsheet"
 	},
@@ -64,140 +63,94 @@ home.kids = [
 	},
 
 	{
-	label: "Community Patterns",
+	label: "社区表达式",
 	id: "community",
-	desc: "Welcome to Community Patterns, a searchable database of patterns submitted by users like you."+
-		"<p>After selecting a pattern, click its URL or double-click it in the list to load the full pattern. Or use the right arrow icon to load just the expression or text.</p>"+
-		"<p>Help make the Community better by rating patterns, and submitting your own via <b>Search & Share</b> in the menu.</p>",
+	desc: "欢迎来到社区表达式，这是一个由像你一样的用户提交的可搜索表达式库。<p>选中表达式后，点击它的链接或在列表中双击可加载完整表达式；也可以点击右箭头图标只加载表达式或文本。</p><p>给表达式评分、并通过菜单中的 <b>搜索与分享</b> 提交你自己的表达式，一起让社区变得更好。</p>",
 	search: true,
 	kids: []
 	},
 
 	{
-	label: "Help",
+	label: "帮助",
 	id: "help",
-	desc: "Help for the RegExr application. See the <b>RegEx Reference</b> for help with Regular Expressions.",
+	desc: "RegExr 应用的使用帮助。正则表达式本身的帮助请查看<b>正则参考手册</b>。",
 	kids: [
 
 		{
-		label:"About",
-		desc:"RegExr v<%= build_version %> (<%= build_date %>)."+
-			"<p>Created by <a href='http://twitter.com/gskinner/' target='_blank'>Grant Skinner</a> and the <a href='http://gskinner.com/' target='_blank'>gskinner</a> team, using the <a href='http://createjs.com/' target='_blank'>CreateJS</a> & <a href='http://codemirror.net/' target='_blank'>CodeMirror</a> libraries.</p>"+
-			"<p>You can provide feedback or log bugs on <a href='http://github.com/gskinner/regexr/' target='_blank'>GitHub</a>.</p>"
+		label:"关于",
+		desc:"RegExr v<%= build_version %>（<%= build_date %>）。<p>由 <a href='http://twitter.com/gskinner/' target='_blank'>Grant Skinner</a> 与 <a href='http://gskinner.com/' target='_blank'>gskinner</a> 团队创建，使用了 <a href='http://createjs.com/' target='_blank'>CreateJS</a> 与 <a href='http://codemirror.net/' target='_blank'>CodeMirror</a> 库。</p><p>你可以在 <a href='http://github.com/gskinner/regexr/' target='_blank'>GitHub</a> 上反馈问题或提交 bug。</p>"
 		},
 		{
-		label:"Getting started",
-		desc:"RegExr provides real-time visual results, syntax highlighting, tooltips, and undo/redo ({{getCtrlKey()}}-Z / Y) so it's easy and fun to explore Regular Expressions."+
-			"<p>Browse through the <b>RegEx Reference</b> and test different tokens to see what they do, then check out <b>Community Patterns</b> to see examples.</p>"+
-			"<p>You can also <b>Save</b> your patterns for later reference, or to share with others. <b>Sign In</b> to ensure you don't lose your patterns.</p>"+
-			"<p>Modify your pattern's details, share it with the <b>Community</b>, or make it private, or delete it in <b>Pattern Settings</b></p>",
+		label:"快速上手",
+		desc:"RegExr 提供实时可视化结果、语法高亮、悬停提示以及撤销/重做（{{getCtrlKey()}}-Z / Y），让探索正则表达式变得轻松有趣。<p>浏览<b>正则参考手册</b>，试试各种符号的效果，再去<b>社区表达式</b>看看示例。</p><p>你也可以<b>保存</b>表达式以便日后查看或分享给他人。<b>登录</b>可以确保表达式不会丢失。</p><p>在<b>表达式设置</b>中可以修改表达式的信息、分享到<b>社区</b>、设为私密或删除。</p>",
 		kids: [
 			{
-			label:"Expression panel",
-			desc:"This is where you enter a regular expression to test. The results in the <b>Text</b> and <b>Tools</b> panel will update as you type."+
-				"Roll over the expression for information on each token."+
-				"<p>The buttons to the right allow you to switch RegEx engines, or edit the expression flags.</p>"
+			label:"表达式面板",
+			desc:"在这里输入要测试的正则表达式。输入时，<b>文本</b>与<b>工具</b>面板中的结果会同步更新。将鼠标悬停在表达式上可查看每个符号的说明。<p>右侧的按钮用于切换正则引擎或编辑表达式标志。</p>"
 			},
 			{
-			label:"Text panel",
-			desc:"This is where you enter text to test your expression against. Drag & drop a text file to load its contents."+
-				"<p>Matches will be highlighted as you type. Roll over a match for information on the match and its capture groups. The match count and execution time are shown in the title bar.</p>"+
-				"<p>Lighter colored caps at the start or end of a line indicate the match continues between lines.</p>"
+			label:"文本面板",
+			desc:"在这里输入要用来测试表达式的文本。可以拖放文本文件来加载其内容。<p>输入时匹配项会高亮显示。将鼠标悬停在匹配项上可查看匹配及其捕获分组的信息。匹配数量与执行时间显示在标题栏中。</p><p>行首或行尾颜色较浅的标记表示匹配跨行延续。</p>"
 			},
 			{
-			label:"Tests panel",
-			desc:"This allows you to create a suite of tests that you can use to validate your <b>Expression</b> in real time."+
-				"<p>A test can check if the pattern matches anything, matches everything, or matches nothing in the test text.</p>"+
-				"<p>Access this panel with the toggle at the top of the <b>Text</b> panel. When you save, both your Text and Tests will be saved.</p>"
+			label:"测试面板",
+			desc:"在这里可以创建一组测试，用来实时验证你的<b>表达式</b>。<p>测试可以检查表达式在测试文本中是匹配到内容、匹配全部内容，还是完全不匹配。</p><p>通过<b>文本</b>面板顶部的切换按钮打开该面板。保存时，文本和测试都会一起保存。</p>"
 			},
 			{
-			label:"Tools panel",
-			desc:"Click the <b>Tools</b> title bar below the <b>Text</b> panel to show or hide the <b>Tools</b> panel."+
-				"<p>Tools provide different ways of working with or exploring your results.</p>",
+			label:"工具面板",
+			desc:"点击<b>文本</b>面板下方的<b>工具</b>标题栏可以显示或隐藏<b>工具</b>面板。<p>工具提供了处理或探索结果的不同方式。</p>",
 			kids: [
 				{
-				label:"Replace",
+				label:"替换",
 				id: "replace",
-				desc:"The <b>Replace</b> tool replaces matches with a specified string or pattern."+
-					"<p>Matches in the <b>Text</b> panel are replaced by the substitution string & displayed as you type.</p>"+
-					"<p>Substitution tokens and escaped characters are supported, such as <code>\\n</code>, <code>\\t</code> & <code>\\u0009</code>.</p>"+
-					"<p>Roll over tokens for information, and check out the <b>RegEx Reference</b> for more information.</p>"
+				desc:"<b>替换</b>工具会用指定的字符串或模式替换匹配项。<p><b>文本</b>面板中的匹配项会被替换字符串替换，并随输入实时显示。</p><p>支持替换符号和转义字符，例如 <code>\\n</code>、<code>\\t</code> 和 <code>\\u0009</code>。</p><p>悬停在符号上可查看说明，更多信息请查看<b>正则参考手册</b>。</p>"
 				},
 				{
-				label:"List",
+				label:"列表",
 				id: "list",
-				desc:"The <b>List</b> tool lists all found matches."+
-					"<p>You can specify either a simple delimiter (ex. <code>,</code> or <code>\\n</code>), or use substitution tokens to generate more advanced reports. For example, <code>$1\\n</code> would list all group 1 results (in the JavaScript engine).</p>"+
-					"<p>Escaped characters are supported, such as <code>\\n</code>, <code>\\t</code> & <code>\\u0009</code>.</p>"+
-					"<p>Roll over tokens for information.</p>"
+				desc:"<b>列表</b>工具会列出所有匹配结果。<p>你可以指定一个简单的分隔符（例如 <code>,</code> 或 <code>\\n</code>），也可以用替换符号生成更复杂的报告。例如 <code>$1\\n</code> 会列出所有第 1 个分组的结果（在 JavaScript 引擎中）。</p><p>支持转义字符，例如 <code>\\n</code>、<code>\\t</code> 和 <code>\\u0009</code>。</p><p>悬停在符号上可查看说明。</p>"
 				},
 				{
-				label:"Details",
+				label:"详情",
 				id: "details",
-				desc:"The <b>Details</b> tool displays the full text of a match and its capture groups."+
-					"<p>Click on a highlighted match in the <b>Text</b> panel to display the details for that match.</p>"+
-					"<p>Roll over a group row to highlight that group in your <b>Expression</b>.</p>"
+				desc:"<b>详情</b>工具会显示某个匹配及其捕获分组的完整文本。<p>在<b>文本</b>面板中点击高亮的匹配项，即可显示该匹配的详情。</p><p>将鼠标悬停在某个分组行上，可在<b>表达式</b>中高亮对应分组。</p>"
 				},
 				{
-				label:"Explain",
+				label:"解释",
 				id: "explain",
-				desc:"The <b>Explain</b> tool displays a detailed breakdown of the <b>Expression</b>."+
-					"<p>Mouse over the explanation to highlight the related tokens in the <b>Expression</b> panel and vice versa.</p>"+
-					"<p>Click an item in the explanation to show more info in the <b>RegEx Reference</b>.</p>"
+				desc:"<b>解释</b>工具会给出<b>表达式</b>的详细拆解。<p>把鼠标悬停在解释上，可在<b>表达式</b>面板中高亮相关符号，反之亦然。</p><p>点击解释中的条目，可在<b>正则参考手册</b>中查看更多信息。</p>"
 				}
 			]
 			},
 			{
-			label:"Menu",
-			desc:"The <b>Menu</b> (this panel) includes <b>Help</b>, a full <b>RegEx Reference</b>, a <b>Cheatsheet</b>, and <b>Pattern Settings</b> features."+
-				"<p>Double-click a selected item in the <b>RegEx Reference</b> to insert it into your <b>Expression</b>. Click the arrow beside an example to load it.</p>"+
-				"<p>The menu also includes searchable <b>Community Patterns</b>, and patterns you've created or favorited in <b>My Patterns</b>.</p>"
+			label:"菜单",
+			desc:"<b>菜单</b>（即本面板）包含<b>帮助</b>、完整的<b>正则参考手册</b>、<b>速查表</b>以及<b>表达式设置</b>。<p>在<b>正则参考手册</b>中双击某个条目可将其插入<b>表达式</b>。点击示例旁的箭头可加载示例。</p><p>菜单中还包含可搜索的<b>社区表达式</b>，以及你在<b>我的表达式</b>中创建或收藏的表达式。</p>"
 			}
 		]
 		},
 		{
-		label:"Signing in",
+		label:"登录说明",
 		id: "signin",
-		desc:"Before you sign in, RegExr creates a temporary account which relies on a browser cookie. This means you can't access your patterns on other computers, and that you could lose your patterns if your cookies are deleted or expire."+
-			"<p>Signing in creates a permanent account, so you can access your patterns anywhere, anytime.</p>"+
-			"<p>Your existing patterns &amp; favorites will automatically be assigned to the new account.</p>"+
-			"<p>We don't use your info for anything other than signing you into your RegExr account.</p>"
+		desc:"在你登录之前，RegExr 会创建一个依赖浏览器 cookie 的临时账号。这意味着你无法在其他电脑上访问自己的表达式，而且一旦 cookie 被删除或过期，表达式可能会丢失。<p>登录后会创建永久账号，你在任何地方、任何时候都能访问自己的表达式。</p><p>你已有的表达式与收藏会自动归属到新账号。</p><p>除了登录 RegExr 账号，我们不会把你的信息用于任何其他用途。</p>"
 		},
 		{
 		id: "engine",
-		label:"RegEx engines",
-		desc:"While the core feature set of regular expressions is fairly consistent, different implementations (ex. Perl vs Java) may have different features or behaviours."+
-			 "<p>RegExr currently supports JavaScript RegExp executed in your browser and PCRE via PHP.</p>"+
-			 "<p>You can switch engines using the dropdown in Expression.</p>",
+		label:"正则引擎",
+		desc:"虽然正则表达式的核心功能基本一致，但不同实现（如 Perl 与 Java）的功能或行为可能有所不同。<p>RegExr 目前支持在浏览器中执行的 JavaScript RegExp，以及通过 PHP 执行的 PCRE。</p><p>可以在“表达式”中的下拉菜单里切换引擎。</p>",
 		kids: [
 			{
 			label:"JavaScript",
-			desc:"Your browser's JavaScript engine is used to execute RegEx in an asynchronous worker using <code>RegExp.exec()</code>."+
-				"<p>Note that while implementations are mostly consistent, there are small variations between browsers. Here is a short list of known differences:<ul>"+
-				"<li>Older browsers don't support the u or y flags</li>"+
-				"<li>Differences in handling of certain ambiguous escapes: \\8 \\9</li>"+
-				"<li>Chrome handles \\x & \\u escapes slightly differently than other browsers</li>"+
-				"<li>Chrome supports lookbehind, but it isn't yet in the JS spec</li>"+
-				"<li>Safari ignores leading zeros in octal escapes (ex. \\00020)</li>"+
-				"</ul></p>"
+			desc:"使用浏览器的 JavaScript 引擎，在异步 worker 中通过 <code>RegExp.exec()</code> 执行正则。<p>注意，虽然各实现大体一致，但不同浏览器之间仍存在细微差别。以下是已知差异的简要列表：<ul><li>较旧的浏览器不支持 u 或 y 标志</li><li>对某些歧义转义（\\8 \\9）的处理不同</li><li>Chrome 对 \\x 与 \\u 转义的处理与其他浏览器略有不同</li><li>Chrome 支持后顾，但该特性尚未进入 JS 规范</li><li>Safari 会忽略八进制转义中的前导零（如 \\00020）</li></ul></p>"
 			},
 			{
-			label:"PCRE (PHP)",
-			desc:"PHP {{getPHPVersion()}} and PCRE {{getPCREVersion()}} are used to execute your pattern on our server."
+			label:"PCRE（PHP）",
+			desc:"使用 PHP {{getPHPVersion()}} 与 PCRE {{getPCREVersion()}} 在我们的服务器上执行你的表达式。"
 			}
 		]
 		},
 		{
-		label:"Query string support",
-		desc:"In addition to the built in <b>Save</b> mechanism which creates a shareable link, RegExr also supports the ability to pre-populate a pattern via the query string."+
-			"<p>The following query string params are recognized:<ul>"+
-			"<li><code>engine</code> - the RegEx engine to use (<code>js</code> or <code>pcre</code>)</li>"+
-			"<li><code>expression</code> - populates the Expression area. It is recommended to pass a full expression with flags (<code>/.*/ig</code>) not just the pattern (<code>.*</code>)</li>"+
-			"<li><code>text</code> - populates the Text area</li>"+
-			"<li><code>tool</code> - sets the tool (replace, list, details, or explain)</li>"+
-			"<li><code>input</code> - populates the tool input field</li>"+
-			"</ul></p>"+
-			"Ex. <a href='http://regexr.com/?expression=/./g&text=test'>regexr.com/?expression=/./g&text=test</a>"
+		label:"查询字符串支持",
+		desc:"除了内置的<b>保存</b>机制（会生成分享链接）之外，RegExr 还支持通过查询字符串预填表达式。<p>可识别的查询字符串参数如下：<ul><li><code>engine</code> - 使用的正则引擎（<code>js</code> 或 <code>pcre</code>）</li><li><code>expression</code> - 填充表达式区域。建议传入带标志的完整表达式（<code>/.*/ig</code>），而不只是模式（<code>.*</code>）</li><li><code>text</code> - 填充文本区域</li><li><code>tool</code> - 设置工具（replace、list、details 或 explain）</li><li><code>input</code> - 填充工具输入框</li></ul></p>示例：<a href='http://regexr.com/?expression=/./g&text=test'>regexr.com/?expression=/./g&text=test</a>"
 		}
 	]
 	}

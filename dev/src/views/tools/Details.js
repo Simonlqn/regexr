@@ -45,7 +45,7 @@ export default class Details {
 // private methods:
 	_update() {
 		$.empty(this.el);
-		$.create("div", "desc", "Click a <span class='match'>match</span> above to display match &amp; group details. Mouse over a <code>Group</code> row to highlight it in the Expression.", this.el);
+		$.create("div", "desc", "点击上方的<span class='match'>匹配项</span>可显示匹配与分组详情。将鼠标悬停在 <code>Group</code> 行上，可在表达式中高亮对应内容。", this.el);
 		this._addMatch(app.text.selectedMatch, app.text.value);
 	}
 	
@@ -55,7 +55,7 @@ export default class Details {
 		let groupTokens = app.expression.lexer.captureGroups;
 		
 		let tableEl = $.create("table", null, null, this.el);
-		let matchEl = $.create("tr", "match", "<td>Match "+match.num+"</td><td>"+this._getRangeStr(match)+"</td><td></td>", tableEl);
+		let matchEl = $.create("tr", "match", "<td>匹配 "+match.num+"</td><td>"+this._getRangeStr(match)+"</td><td></td>", tableEl);
 		
 		if (l) {
 			let inGroups = [], lastIndex = match.i;
@@ -77,7 +77,7 @@ export default class Details {
 					lastIndex = index;
 				}
 				let val = "<span" + (ext ? " class='group-" + num % 6 + "'" : "") + ">" + this._getMatchVal(group, textVal) + "</span>";
-				let label = token.name ? "'"+token.name+"'" : ("Group " + num);
+				let label = token.name ? "'"+token.name+"'" : ("分组 " + num);
 				let tr = $.create("tr", "group", "<td>" + label + "</td><td>" + this._getRangeStr(group) + "</td><td>" + val + "</td>", tableEl);
 				
 				tr.token = token;
@@ -86,7 +86,7 @@ export default class Details {
 			}
 			if (ext) { extStr += Utils.htmlSafe(textVal.substring(lastIndex, me)); }
 		} else {
-			$.create("tr", "nogroup", "<td colspan='3'>No groups.</td>", tableEl);
+			$.create("tr", "nogroup", "<td colspan='3'>没有分组。</td>", tableEl);
 		}
 		
 		$.query("td:last-child", matchEl).innerHTML = extStr || matchVal;
@@ -94,12 +94,12 @@ export default class Details {
 	
 	_getMatchVal(match, str) {
 		let val = match.s || (match.i === undefined ? "" : str.substr(match.i, match.l));
-		return val ? Utils.htmlSafe(val) : "<em>&lt;empty&gt;</em>";
+		return val ? Utils.htmlSafe(val) : "<em>&lt;空&gt;</em>";
 	}
 	
 	_getRangeStr(match) {
 		// we could check for match.l>0 to catch empty matches, but having a weird range might be more accurate.
-		return match.i != null ? match.i + "-" + (match.i+match.l-1) : "n/a";
+		return match.i != null ? match.i + "-" + (match.i+match.l-1) : "无";
 	}
 
 	_handleEvent(evt) {

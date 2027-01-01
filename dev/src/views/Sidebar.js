@@ -36,7 +36,7 @@ export default class Sidebar {
 		this.openReq = null;
 		this._initUI(el);
 		this._content = this._prepContent(content);
-		this.minList.data = [{id: "menu", label:"Menu"}].concat(content.kids);
+		this.minList.data = [{id: "menu", label:"菜单"}].concat(content.kids);
 		app.flavor.on("change", ()=>this._onFlavorChange());
 		let id = app.prefs.read("side");
 		if (!id || !this._idMap[id] || id === "share") { id = "home"; }
@@ -318,7 +318,7 @@ export default class Sidebar {
 		this._showListMsg();
 	}
 
-	_showListMsg(msg="Loading...") {
+	_showListMsg(msg="加载中…") {
 		this.listEl.innerHTML = "<li class='loading'>"+msg+"</li>";
 	}
 	
@@ -330,7 +330,7 @@ export default class Sidebar {
 	_showServerResults(data) {
 		this.menuList.data = data.results;
 		if (data.results.length === 0) {
-			this._showListMsg(this.curItem.id === "community" ? "No matches." : "No patterns created or favorited.");
+			this._showListMsg(this.curItem.id === "community" ? "没有匹配结果。" : "还没有创建或收藏的表达式。");
 		}
 	}
 	
