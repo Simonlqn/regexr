@@ -1,0 +1,8 @@
+# 深度链接回退到首页（与原项目根目录 .htaccess 行为一致）
+# 注意：必须放在 .htaccess 里。若写进 vhost 的 RewriteRule，
+# 会被 Debian 默认的 <Directory /> Require all denied 拦成 403。
+RewriteEngine On
+RewriteBase /
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule . / [L]
