@@ -130,7 +130,7 @@ export default class Server {
 		req.timeout = 30*1000;
 		data.action = action;
 
-		if (Server.isLocal && Server.useBeta) { data.userId = 111; }
+		if (Server.useBeta) { data.userId = 111; }
 		for (let n in data) { params.push(n + "=" + encodeURIComponent(data[n])); }
 		if (Server.isLocal) { console.log(data); }
 		req.send(params.join("&"));
@@ -196,6 +196,6 @@ class ServerPromise {
 }
 
 Server.isLocal = Utils.isLocal;
-Server.useBeta = Server.isLocal || (window.location.hostname === "beta.regexr.com");
-Server.host = "https://" + (Server.useBeta ? "beta." : "") + "regexr.com"
-Server.url =  Server.host + "/server/api.php";
+Server.useBeta = (window.location.hostname === "beta.regexr.com");
+// 自托管：API 走同源路径，不再指向官方服务器
+Server.url = "/server/api.php";

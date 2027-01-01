@@ -1,0 +1,32 @@
+services:
+  db:
+    image: mysql:8.0
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: regexr
+      MYSQL_USER: regexr
+      MYSQL_PASSWORD: regexr
+      MYSQL_ROOT_PASSWORD: change-me-root
+    volumes:
+      - db-data:/var/lib/mysql
+      - ../server/schema.sql:/docker-entrypoint-initdb.d/1-schema.sql:ro
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_general_ci
+
+  web:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    restart: unless-stopped
+    ports:
+      - "8100:80"
+    environment:
+      DB_HOST: db
+      DB_PORT: "3306"
+      DB_USER_NAME: regexr
+      DB_PASSWORD: regexr
+      DB_NAME: regexr
+    depends_on:
+      - db
+
+volumes:
+  db-data:
